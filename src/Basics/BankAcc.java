@@ -1,5 +1,5 @@
 package Basics;
-
+import java.util.Scanner;
 public class BankAcc {
     String name;
     double balance;
@@ -10,17 +10,27 @@ public class BankAcc {
         this.name = n;
         count++;
         this.AccNum = count;
+        this.balance = 0;
+    }
+    public void disInfo() {
+        System.out.println("Name : "+this.name);
+        System.out.println("Account Numbe : "+this.AccNum);
+        System.out.println("Balance : "+this.balance);
     }
     public void deposit(int a) {
         if(a>0) {
             this.balance+=a;
-            System.out.println("Balance updated");
+            System.out.println("Updated Balance : "+this.balance);
+        }
+        else {
+            System.out.println("Deposit money must be positive!");
         }
     }
     public void withdraw(int a) {
         if(balance >= a && a > 0) {
             this.balance-=a;
-            System.out.println("Balance updated");
+            System.out.println("Updated Balance : "+this.balance);
+
         }
         else if(balance<a) {
             System.out.println("Insufficient Balance!");
@@ -30,28 +40,33 @@ public class BankAcc {
         }
     }
     public static void main(String[] args) {
-        BankAcc c1 = new BankAcc("Abhishek");
-        System.out.println("Customer name: "+c1.name);
-        System.out.println("Bank name: "+BankName);
-        System.out.println("Account number: "+c1.AccNum);
-        System.out.println("Current Balance: "+c1.balance
-        );
-        BankAcc c2 = new BankAcc("Omkar");
-        System.out.println("Customer name: "+c2.name);
-        System.out.println("Bank name: "+BankName);
-        System.out.println("Account number: "+c2.AccNum);
-        System.out.println("Current Balance: "+c2.balance
-        );
-        BankAcc c3 = new BankAcc("Vikash");
-        c3.deposit(2000);
-        System.out.println("Customer name: "+c3.name);
-        System.out.println("Bank name: "+BankName);
-        System.out.println("Account number: "+c3.AccNum);
-        System.out.println("Current Balance: "+c3.balance
-        );
-        System.out.println("Total Bank Accounts: "+count
-        );
-
+        Scanner sc = new Scanner(System.in);
+        System.out.print("You don't have a Bank account yet Enter your name to create a account :");
+        String name = sc.nextLine();
+        BankAcc c1 = new BankAcc(name);
+        int rm = 1;
+        while(rm==1){
+            int choice;
+            System.out.println("Enter 1 to See the account details!");
+            System.out.println("Enter 2 to Deposit money!");
+            System.out.println("Enter 3 to Withdraw money!");
+            choice = sc.nextInt();
+            if (choice == 1) {
+                c1.disInfo();
+            }
+            else if(choice == 2) {
+                System.out.print("Enter Deposit amount : ");
+                int wa = sc.nextInt();
+                c1.deposit(wa);
+            }
+            else if(choice == 3) {
+                System.out.print("Enter withdraw amount : ");
+                int da = sc.nextInt();
+                c1.withdraw(da);
+            }
+            System.out.print("Enter 1 to restart menu and 0 for exit : ");
+            rm = sc.nextInt();
+        }
 
     }
 }
