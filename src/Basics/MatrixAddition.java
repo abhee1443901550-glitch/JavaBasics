@@ -9,7 +9,7 @@ public class MatrixAddition
             System.out.println("Invalid array !");
             return null;
         }
-        else if(a.length != b.length && a[0].length != b[0].length)
+        else if(a.length != b.length || a[0].length != b[0].length)
         {
             System.out.println("Array lengths are not equal !");
             return null;
