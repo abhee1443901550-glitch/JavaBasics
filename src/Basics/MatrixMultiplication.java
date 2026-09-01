@@ -9,25 +9,31 @@ public class MatrixMultiplication
             System.out.println("Invalid array !");
             return null;
         }
-        else if(a.length != b[0].length || a[0].length != b.length)
+        else if(a[0].length != b.length )
         {
-            System.out.println("Array lengths are not equal !");
+            System.out.println("Array Dimensions are not equal !");
             return null;
         }
-        int[][] newarr = new int[a.length][a[0].length];
-        for(int i = 0 ; i < a.length-1 ; i ++)
+        int[][] newarr = new int[a.length][b[0].length];
+        int sum;
+        for(int i = 0 ; i < a.length ; i ++)
         {
-            for(int j = 0 ; j < a[0].length-1 ; j++)
+            for(int j = 0 ; j < b[0].length ; j++)
             {
-                newarr[i][j] = a[i][j] * b[j][i] + a[i][j+1] * b[j+1][j];
+                sum = 0;
+               for(int k = 0 ; k < a[i].length ; k++)
+               {
+                   sum+=a[i][k]*b[k][j];
+               }
+               newarr[i][j] = sum;
             }
         }
         return newarr;
     }
     public static void main(String [] args)
     {
-        int[][] a = {{1,2,3,},{1,2,3},{1,2,3}};
-        int[][] b = {{1,2,3,},{1,2,3},{1,2,3}};
+        int[][] a = {{1,2,3},{4,5,6}};
+        int[][] b = {{1,2},{3,4},{5,6}};
         int[][] na = addMatrices(a,b);
         for(int i = 0 ; i < na.length ; i ++)
         {
