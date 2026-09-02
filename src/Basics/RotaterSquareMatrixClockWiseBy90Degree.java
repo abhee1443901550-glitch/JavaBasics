@@ -1,6 +1,6 @@
 package Basics;
 
-public class RotaterSquareMatrixBy90Degree {
+public class RotaterSquareMatrixClockWiseBy90Degree {
     public static int[][] rotateMatrix(int[][] a) {
 //        if (a.length != a[0].length) {
 //            System.out.println("Matrix is not Square that's why action is not performable!!");
